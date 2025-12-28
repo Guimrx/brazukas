@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brazukas Cast | Comunidade de Networking</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animações -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN para dev rápido) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brazuka-navy': '#0B1120',      /* Azul Marinho Profundo */
+                        'brazuka-light-navy': '#1A233A', /* Azul um pouco mais claro */
+                        'brazuka-lime': '#CCFF00',      /* Verde Limão/Amarelo */
+                        'brazuka-green': '#A3CC00',     /* Variação para hover */
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        marker: ['Permanent Marker', 'cursive'],
+                    },
+                    backgroundImage: {
+                        'tropical-pattern': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%23ccff00\\' fill-opacity=\\'0.05\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados para vibe tropical/tech */
+        body {
+            background-color: #0B1120;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #CCFF00, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-button {
+            box-shadow: 0 4px 14px 0 rgba(204, 255, 0, 0.39);
+            transition: all 0.2s ease-in-out;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(204, 255, 0, 0.23);
+        }
+
+        /* Player falso animado */
+        .audio-wave span {
+            display: block;
+            width: 4px;
+            background: #CCFF00;
+            animation: audio-wave 1s infinite ease-in-out;
+            border-radius: 20px;
+        }
+        
+        .audio-wave span:nth-child(1) { height: 20px; animation-delay: 0.1s; }
+        .audio-wave span:nth-child(2) { height: 40px; animation-delay: 0.2s; }
+        .audio-wave span:nth-child(3) { height: 30px; animation-delay: 0.3s; }
+        .audio-wave span:nth-child(4) { height: 50px; animation-delay: 0.4s; }
+        .audio-wave span:nth-child(5) { height: 25px; animation-delay: 0.5s; }
+
+        @keyframes audio-wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.5); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-tropical-pattern">
+
+    <!-- Blobs de fundo (Vibe) -->
+    <div class="blob bg-brazuka-lime w-64 h-64 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="blob bg-blue-600 w-96 h-96 rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3"></div>
+
+    <!-- Header Simples -->
+    <nav class="w-full py-6 px-6 flex justify-between items-center max-w-6xl mx-auto relative z-20">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-brazuka-lime rounded-full flex items-center justify-center text-brazuka-navy font-bold text-xl">
+                <i class="fas fa-microphone-alt"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tighter">Brazukas<span class="text-brazuka-lime">Cast</span></span>
+        </div>
+        <a href="#oferta" class="hidden md:block text-sm font-semibold text-white hover:text-brazuka-lime transition">
+            Área de Membros <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+    </nav>
+
+    <!-- Hero Section (Low Ticket Style) -->
+    <header class="relative pt-10 pb-20 px-6 text-center max-w-4xl mx-auto z-10">
+        <div data-aos="fade-up" class="inline-block px-4 py-1 mb-4 rounded-full border border-brazuka-lime/30 bg-brazuka-lime/10 text-brazuka-lime text-xs font-bold uppercase tracking-widest">
+            🇧🇷 Negócios & Esporte 🔥
+        </div>
+        
+        <h1 data-aos="fade-up" data-aos-delay="100" class="text-5xl md:text-7xl font-black leading-tight mb-6">
+            Jogue para <br>
+            <span class="text-gradient">VENCER NOS NEGÓCIOS.</span>
+        </h1>
+        
+        <p data-aos="fade-up" data-aos-delay="200" class="text-gray-300 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+            A comunidade oficial do <strong>Brazukas Cast</strong>. Conecte-se com empreendedores que compartilham a mesma garra do esporte no mundo corporativo.
+        </p>
+
+        <!-- Player Visual / Prova Social -->
+        <div data-aos="zoom-in" data-aos-delay="300" class="bg-brazuka-light-navy border border-gray-700 p-4 rounded-2xl max-w-md mx-auto mb-10 shadow-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brazuka-lime to-green-500 flex-shrink-0 flex items-center justify-center">
+                <i class="fas fa-play text-brazuka-navy ml-1"></i>
+            </div>
+            <div class="text-left flex-1">
+                <p class="text-xs text-brazuka-lime font-bold uppercase">Último Episódio</p>
+                <p class="text-sm font-semibold text-white truncate">Como escalar seu negócio com mentalidade de atleta</p>
+            </div>
+            <div class="audio-wave flex items-end gap-1 h-8">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <a href="#oferta" class="cta-button inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-brazuka-navy bg-brazuka-lime rounded-full hover:bg-white transition-all w-full md:w-auto">
+            QUERO ENTRAR NA COMUNIDADE
+            <i class="fas fa-bolt ml-2"></i>
+        </a>
+        <p class="mt-3 text-xs text-gray-400">⚡ Acesso imediato • Networking real</p>
+    </header>
+
+    <!-- O Problema / A Solução -->
+    <section class="py-20 bg-brazuka-light-navy/50 relative">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            
+            <div data-aos="fade-right">
+                <div class="font-marker text-brazuka-lime text-2xl mb-2 rotate-2">Você não está sozinho!</div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Falta de contatos está <span class="text-brazuka-lime decoration-wavy underline">travando</span> seu jogo?</h2>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    Sabemos que empreender pode ser um esporte solitário. Você tem a mentalidade, tem a vontade, mas falta o time certo para trocar passes e fazer o gol.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                        <span class="text-gray-300">Grupos de WhatsApp mortos e sem foco.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                        <span class="text-gray-300">Networking frio e interesseiro.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-times-circle text-red-500 mt-1 mr-3"></i>
+                        <span class="text-gray-300">Falta de acesso a mentores e experiências reais.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                <!-- Cards de Vibe -->
+                <div class="bg-brazuka-navy p-6 rounded-2xl border border-gray-700 transform hover:-translate-y-2 transition duration-300">
+                    <i class="fas fa-handshake text-3xl text-brazuka-lime mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Conexões Reais</h3>
+                    <p class="text-sm text-gray-400">Network de alto nível com quem está no campo de batalha.</p>
+                </div>
+                <div class="bg-brazuka-navy p-6 rounded-2xl border border-gray-700 transform hover:-translate-y-2 transition duration-300 mt-8">
+                    <i class="fas fa-trophy text-3xl text-brazuka-lime mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Mindset Vencedor</h3>
+                    <p class="text-sm text-gray-400">Conteúdo exclusivo unindo esporte e business.</p>
+                </div>
+                <div class="bg-brazuka-navy p-6 rounded-2xl border border-gray-700 transform hover:-translate-y-2 transition duration-300">
+                    <i class="fas fa-glass-cheers text-3xl text-brazuka-lime mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Happy Hours</h3>
+                    <p class="text-sm text-gray-400">Encontros online e presenciais com vibe tropical.</p>
+                </div>
+                <div class="bg-brazuka-navy p-6 rounded-2xl border border-gray-700 transform hover:-translate-y-2 transition duration-300 mt-8">
+                    <i class="fas fa-podcast text-3xl text-brazuka-lime mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Bastidores</h3>
+                    <p class="text-sm text-gray-400">Acesso antecipado aos convidados do podcast.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Social Proof / Vibe -->
+    <section class="py-16 text-center">
+        <h2 class="text-2xl font-bold mb-8">Quem já veste a camisa 10:</h2>
+        <div class="flex flex-wrap justify-center gap-6 px-6">
+            <!-- Avatares fictícios -->
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 rounded-full bg-gray-600 mb-2 border-2 border-brazuka-lime overflow-hidden">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Member" class="object-cover w-full h-full">
+                </div>
+                <span class="text-sm font-bold">Carlos M.</span>
+                <span class="text-xs text-gray-400">Empresário</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 rounded-full bg-gray-600 mb-2 border-2 border-brazuka-lime overflow-hidden">
+                    <img src="https://i.pravatar.cc/150?img=5" alt="Member" class="object-cover w-full h-full">
+                </div>
+                <span class="text-sm font-bold">Julia S.</span>
+                <span class="text-xs text-gray-400">Atleta & Coach</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 rounded-full bg-gray-600 mb-2 border-2 border-brazuka-lime overflow-hidden">
+                    <img src="https://i.pravatar.cc/150?img=33" alt="Member" class="object-cover w-full h-full">
+                </div>
+                <span class="text-sm font-bold">André L.</span>
+                <span class="text-xs text-gray-400">Startup Founder</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section (Low Ticket) -->
+    <section id="oferta" class="py-20 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brazuka-navy/90 pointer-events-none"></div>
+        
+        <div class="max-w-md mx-auto px-6 relative z-10">
+            <div class="bg-white text-brazuka-navy rounded-3xl p-8 shadow-[0_0_50px_rgba(204,255,0,0.3)] text-center transform hover:scale-105 transition duration-500 border-4 border-brazuka-lime">
+                
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-brazuka-navy text-brazuka-lime px-6 py-2 rounded-full font-bold uppercase text-sm border border-brazuka-lime tracking-wide">
+                    Oferta de Lançamento
+                </div>
+
+                <h3 class="text-3xl font-black mb-2 mt-4">Comunidade Brazukas</h3>
+                <p class="text-gray-500 text-sm mb-6">Networking, Conteúdo e Oportunidades</p>
+
+                <div class="text-left space-y-3 mb-8">
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span class="font-semibold">Grupo Exclusivo de Networking</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span class="font-semibold">Sessões Q&A com Convidados</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span class="font-semibold">Desconto em eventos</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-green-600 mr-3"></i>
+                        <span class="font-semibold">Curadoria de Conteúdo Business</span>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <p class="text-gray-400 line-through text-sm">De R$ 97,00/mês</p>
+                    <div class="flex items-center justify-center gap-1">
+                        <span class="text-2xl font-bold">Por apenas</span>
+                        <span class="text-5xl font-black text-brazuka-navy">R$ 29</span>
+                        <span class="text-sm font-bold text-gray-500 self-end mb-2">,90</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Cobrança mensal. Cancele quando quiser.</p>
+                </div>
+
+                <a href="#" class="block w-full py-4 bg-brazuka-navy text-white text-xl font-bold rounded-xl hover:bg-blue-900 transition shadow-lg animate-pulse">
+                    QUERO ENTRAR NO TIME
+                </a>
+                
+                <div class="mt-4 flex justify-center items-center gap-2 text-xs text-gray-500">
+                    <i class="fas fa-lock"></i> Pagamento 100% Seguro
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 max-w-2xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-10">Perguntas Frequentes</h2>
+        <div class="space-y-4">
+            <details class="bg-brazuka-light-navy p-4 rounded-lg cursor-pointer group">
+                <summary class="font-bold flex justify-between items-center list-none text-brazuka-lime">
+                    Para quem é a comunidade?
+                    <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                </summary>
+                <p class="mt-3 text-gray-300 text-sm">Para empreendedores, profissionais liberais e amantes de esporte que querem fazer networking de qualidade sem a "chatice" corporativa tradicional.</p>
+            </details>
+            
+            <details class="bg-brazuka-light-navy p-4 rounded-lg cursor-pointer group">
+                <summary class="font-bold flex justify-between items-center list-none text-brazuka-lime">
+                    Como recebo o acesso?
+                    <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                </summary>
+                <p class="mt-3 text-gray-300 text-sm">Imediatamente após a confirmação do pagamento, você receberá um e-mail com o link de acesso à plataforma e ao nosso grupo exclusivo.</p>
+            </details>
+
+            <details class="bg-brazuka-light-navy p-4 rounded-lg cursor-pointer group">
+                <summary class="font-bold flex justify-between items-center list-none text-brazuka-lime">
+                    Tem garantia?
+                    <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                </summary>
+                <p class="mt-3 text-gray-300 text-sm">Sim! Se você entrar e achar que não é para você, devolvemos seu dinheiro em até 7 dias. O risco é todo nosso.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brazuka-navy border-t border-gray-800 py-10 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-bold text-xl tracking-tighter block mb-2">Brazukas<span class="text-brazuka-lime">Cast</span></span>
+                <p class="text-gray-500 text-sm">Negócios, Esporte e Networking Tropical.</p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="https://www.instagram.com/brazukasbrothers/" target="_blank" class="w-10 h-10 rounded-full bg-brazuka-light-navy flex items-center justify-center text-white hover:bg-brazuka-lime hover:text-brazuka-navy transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-brazuka-light-navy flex items-center justify-center text-white hover:bg-brazuka-lime hover:text-brazuka-navy transition"><i class="fab fa-spotify"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-brazuka-light-navy flex items-center justify-center text-white hover:bg-brazuka-lime hover:text-brazuka-navy transition"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-10 text-gray-600 text-xs">
+            &copy; 2026 Brazukas Cast. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Script de Animação -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+    </script>
+</body>
+</html>
